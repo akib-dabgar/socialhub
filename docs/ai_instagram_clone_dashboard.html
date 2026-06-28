@@ -1,0 +1,532 @@
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  body {
+    font-family: var(--font-sans)
+  }
+
+  .wrap {
+    padding: 1.5rem 0
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px
+  }
+
+  .sub {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem
+  }
+
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem
+  }
+
+  .phase {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s
+  }
+
+  .phase:hover {
+    border-color: var(--color-border-secondary);
+    background: var(--color-background-primary)
+  }
+
+  .phase.active {
+    border-color: var(--color-border-info);
+    background: var(--color-background-info)
+  }
+
+  .phase-num {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px
+  }
+
+  .phase.active .phase-num {
+    color: var(--color-text-info)
+  }
+
+  .phase-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.3
+  }
+
+  .phase.active .phase-title {
+    color: var(--color-text-info)
+  }
+
+  .phase-days {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    margin-top: 4px
+  }
+
+  .phase.active .phase-days {
+    color: var(--color-text-info)
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.5rem
+  }
+
+  .card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px 16px
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: 11px
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary)
+  }
+
+  .task:last-child {
+    border-bottom: none
+  }
+
+  .task-check {
+    width: 14px;
+    height: 14px;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, border-color .15s
+  }
+
+  .task-check.done {
+    background: var(--color-background-success);
+    border-color: var(--color-border-success)
+  }
+
+  .task-check.done::after {
+    content: '✓';
+    font-size: 9px;
+    color: var(--color-text-success)
+  }
+
+  .task-text {
+    font-size: 13px;
+    color: var(--color-text-primary);
+    line-height: 1.4
+  }
+
+  .task-check.done+.task-text {
+    text-decoration: line-through;
+    color: var(--color-text-tertiary)
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px
+  }
+
+  .chip {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 5px
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0
+  }
+
+  .dot.fe {
+    background: #3B8BD4
+  }
+
+  .dot.be {
+    background: #1D9E75
+  }
+
+  .dot.ai {
+    background: #D85A30
+  }
+
+  .dot.ops {
+    background: #BA7517
+  }
+
+  .ai-feat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary)
+  }
+
+  .ai-feat:last-child {
+    border-bottom: none
+  }
+
+  .ai-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--color-background-warning);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0
+  }
+
+  .ai-icon i {
+    font-size: 14px;
+    color: var(--color-text-warning)
+  }
+
+  .ai-feat-info .name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary)
+  }
+
+  .ai-feat-info .desc {
+    font-size: 11px;
+    color: var(--color-text-secondary)
+  }
+
+  .progress-bar {
+    background: var(--color-background-secondary);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 1rem
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--color-background-info);
+    width: 0%;
+    transition: width .6s ease
+  }
+
+  .prog-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 4px
+  }
+
+  .full-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 14px 16px;
+    margin-bottom: 12px
+  }
+
+  .env-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 12px
+  }
+
+  .env-row:last-child {
+    border-bottom: none
+  }
+
+  .env-key {
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono)
+  }
+
+  .env-val {
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 500
+  }
+
+  .badge.req {
+    background: var(--color-background-danger);
+    color: var(--color-text-danger)
+  }
+
+  .badge.opt {
+    background: var(--color-background-secondary);
+    color: var(--color-text-secondary)
+  }
+</style>
+<div class="wrap">
+  <h2 class="title">AI socialhub Clone — GSD Project Dashboard</h2>
+  <p class="sub">MERN + TypeScript + Socket.IO + Claude AI · 5 phases · ~17 days estimated</p>
+
+  <div class="phases" id="phases">
+    <div class="phase active" onclick="selectPhase(0)" id="p0">
+      <div class="phase-num">Phase 1</div>
+      <div class="phase-title">Foundation & Auth</div>
+      <div class="phase-days">2–3 days</div>
+    </div>
+    <div class="phase" onclick="selectPhase(1)" id="p1">
+      <div class="phase-num">Phase 2</div>
+      <div class="phase-title">Core Features</div>
+      <div class="phase-days">4–5 days</div>
+    </div>
+    <div class="phase" onclick="selectPhase(2)" id="p2">
+      <div class="phase-num">Phase 3</div>
+      <div class="phase-title">AI Integration</div>
+      <div class="phase-days">3–4 days</div>
+    </div>
+    <div class="phase" onclick="selectPhase(3)" id="p3">
+      <div class="phase-num">Phase 4</div>
+      <div class="phase-title">Real-time</div>
+      <div class="phase-days">3–4 days</div>
+    </div>
+    <div class="phase" onclick="selectPhase(4)" id="p4">
+      <div class="phase-num">Phase 5</div>
+      <div class="phase-title">Polish & Deploy</div>
+      <div class="phase-days">4–5 days</div>
+    </div>
+  </div>
+
+  <div id="phase-content"></div>
+</div>
+
+<script>
+  const phases = [
+    {
+      tasks: [
+        "Git init + push to GitHub",
+        "Express + TypeScript backend setup",
+        "Vite + React + TypeScript frontend setup",
+        "Docker Compose (mongo + redis + be + fe)",
+        "User model + MongoDB indexes",
+        "POST /auth/register with Zod validation",
+        "POST /auth/login + JWT tokens",
+        "Refresh token + Redis blacklist",
+        "auth middleware for protected routes",
+        "Redux authSlice + login/register pages",
+        "Axios interceptors (attach token, auto-refresh)",
+        "Avatar upload to Cloudinary"
+      ],
+      env: [
+        { key: "MONGODB_URI", val: "mongodb://localhost:27017/...", req: true },
+        { key: "JWT_ACCESS_SECRET", val: "64-char random string", req: true },
+        { key: "JWT_REFRESH_SECRET", val: "64-char random string", req: true },
+        { key: "REDIS_URL", val: "redis://localhost:6379", req: true },
+        { key: "CLOUDINARY_*", val: "3 keys from dashboard", req: true },
+      ]
+    },
+    {
+      tasks: [
+        "Post + Comment models",
+        "POST /posts — multipart upload + Cloudinary",
+        "GET /posts/feed — paginated following feed",
+        "GET /posts/explore — trending (Redis cached)",
+        "Like / Unlike endpoints",
+        "Comments CRUD endpoints",
+        "Follow / Unfollow endpoints",
+        "GET /users/suggestions",
+        "PostCard component (carousel, like, comments)",
+        "FeedPage with infinite scroll",
+        "CreatePostModal (drag & drop, preview)",
+        "ProfilePage (grid, follow button, stats)",
+        "Explore page masonry grid",
+        "Post detail modal"
+      ],
+      env: [
+        { key: "(all Phase 1 env vars)", val: "already set", req: false },
+      ]
+    },
+    {
+      tasks: [
+        "npm i @anthropic-ai/sdk in backend",
+        "aiClient.ts + callClaude() helper",
+        "Redis per-user rate limiting middleware",
+        "captionService.ts + POST /ai/caption",
+        "hashtagService.ts + POST /ai/hashtags",
+        "commentService.ts + POST /ai/comment-suggest",
+        "moderationService.ts (runs on every upload)",
+        "searchService.ts with semantic expansion",
+        "AI Caption UI in CreatePostModal",
+        "AI Hashtag chips UI in CreatePostModal",
+        "Comment suggestion toggle in PostDetail",
+        "Smart search page (Users / Posts / Tags tabs)",
+      ],
+      env: [
+        { key: "ANTHROPIC_API_KEY", val: "sk-ant-...", req: true },
+      ]
+    },
+    {
+      tasks: [
+        "npm i socket.io (backend) + socket.io-client (fe)",
+        "Socket server init with JWT auth middleware",
+        "Conversation + Message models",
+        "Chat REST endpoints (list, start, history)",
+        "Chat UI (sidebar + message window)",
+        "Typing indicator via socket events",
+        "Online/offline status tracking (Map)",
+        "Notification model + notificationService.ts",
+        "Trigger notifications on like/comment/follow",
+        "Notification bell + dropdown UI",
+        "Real-time notification via socket emit",
+        "Mark all read endpoint + UI",
+      ],
+      env: [
+        { key: "CLIENT_URL", val: "http://localhost:3000", req: true },
+      ]
+    },
+    {
+      tasks: [
+        "Story model (24hr MongoDB TTL index)",
+        "Story REST endpoints + viewer tracking",
+        "Stories bar UI (circular avatars + viewer)",
+        "Full-screen story viewer (auto-advance 5s)",
+        "Reels page (vertical snap scroll, auto-play)",
+        "Save/bookmark posts feature",
+        "Dark mode toggle (CSS vars + localStorage)",
+        "Mobile responsive (bottom nav bar)",
+        "Loading skeletons + empty states",
+        "Redis caching (explore, profiles, hashtags)",
+        "Docker multi-stage builds",
+        "GitHub Actions CI (lint + tsc + docker build)",
+        "Deploy to Railway / Render / VPS",
+        "README with screenshots + demo link",
+      ],
+      env: [
+        { key: "RESEND_API_KEY", val: "re_...", req: false },
+        { key: "FROM_EMAIL", val: "noreply@...", req: false },
+      ]
+    }
+  ];
+
+  const phaseNames = ["Foundation & Auth", "Core Features", "AI Integration", "Real-time", "Polish & Deploy"];
+  let checked = phases.map(p => p.tasks.map(() => false));
+
+  function selectPhase(i) {
+    document.querySelectorAll('.phase').forEach((el, j) => el.classList.toggle('active', i === j));
+    renderPhase(i);
+  }
+
+  function renderPhase(i) {
+    const p = phases[i];
+    const done = checked[i].filter(Boolean).length;
+    const total = p.tasks.length;
+    const pct = Math.round(done / total * 100);
+
+    let tasksHtml = p.tasks.map((t, j) => `
+    <div class="task">
+      <div class="task-check${checked[i][j] ? ' done' : ''}" onclick="toggle(${i},${j})" role="checkbox" aria-checked="${checked[i][j]}"></div>
+      <span class="task-text">${t}</span>
+    </div>`).join('');
+
+    let envHtml = p.env.map(e => `
+    <div class="env-row">
+      <span class="env-key">${e.key}</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="env-val">${e.val}</span>
+        <span class="badge ${e.req ? 'req' : 'opt'}">${e.req ? 'required' : 'optional'}</span>
+      </div>
+    </div>`).join('');
+
+    const aiFeats = i === 2 ? `
+    <div class="full-card" style="margin-top:0">
+      <div class="card-title">AI features in this phase</div>
+      <div class="ai-feat"><div class="ai-icon"><i class="ti ti-sparkles" aria-hidden="true"></i></div><div class="ai-feat-info"><div class="name">Caption Generator</div><div class="desc">3 options, tone selector, 10/hr limit</div></div></div>
+      <div class="ai-feat"><div class="ai-icon"><i class="ti ti-hash" aria-hidden="true"></i></div><div class="ai-feat-info"><div class="name">Hashtag Suggestions</div><div class="desc">15 tags: 5 high / 5 mid / 5 niche volume</div></div></div>
+      <div class="ai-feat"><div class="ai-icon"><i class="ti ti-message" aria-hidden="true"></i></div><div class="ai-feat-info"><div class="name">Comment Suggestions</div><div class="desc">3 types: compliment / question / relatable</div></div></div>
+      <div class="ai-feat"><div class="ai-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div><div class="ai-feat-info"><div class="name">Image Moderation</div><div class="desc">Auto-runs on every upload, non-blocking</div></div></div>
+      <div class="ai-feat"><div class="ai-icon"><i class="ti ti-search" aria-hidden="true"></i></div><div class="ai-feat-info"><div class="name">Smart Search</div><div class="desc">Semantic expansion when &lt;3 results found</div></div></div>
+    </div>` : '';
+
+    document.getElementById('phase-content').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div class="card">
+        <div class="card-title">Phase ${i + 1} tasks — ${phaseNames[i]}</div>
+        ${tasksHtml}
+        <div class="progress-bar"><div class="progress-fill" id="pfill" style="width:${pct}%"></div></div>
+        <div class="prog-label"><span>${done} of ${total} done</span><span>${pct}%</span></div>
+      </div>
+      <div>
+        ${aiFeats}
+        <div class="card" style="${i === 2 ? 'margin-top:12px' : ''}">
+          <div class="card-title">Tech stack</div>
+          <div class="stack-grid">
+            <div class="chip"><span class="dot fe"></span>React + TypeScript</div>
+            <div class="chip"><span class="dot be"></span>Node.js + Express</div>
+            <div class="chip"><span class="dot fe"></span>Redux Toolkit</div>
+            <div class="chip"><span class="dot be"></span>MongoDB + Mongoose</div>
+            <div class="chip"><span class="dot fe"></span>Tailwind CSS</div>
+            <div class="chip"><span class="dot be"></span>Socket.IO</div>
+            <div class="chip"><span class="dot ai"></span>Claude AI API</div>
+            <div class="chip"><span class="dot be"></span>Redis</div>
+            <div class="chip"><span class="dot ops"></span>Cloudinary</div>
+            <div class="chip"><span class="dot ops"></span>Docker</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-title">Env variables needed</div>
+          ${envHtml}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function toggle(i, j) {
+    checked[i][j] = !checked[i][j];
+    renderPhase(i);
+  }
+
+  renderPhase(0);
+</script>
